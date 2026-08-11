@@ -190,6 +190,7 @@ class Students:
 
             if self.number == 1:
                 Students.add()
+                Students.save_data()
 
             elif self.number == 2:
                 print("Students list: ")
@@ -205,9 +206,13 @@ class Students:
 
             elif self.number == 4:
                 Students.update()
+                Students.save_data()
+
 
             elif self.number == 5:
                 Students.delete()
+                Students.save_data()
+                
             
             elif self.number == 6:
                 Students.save_data()
