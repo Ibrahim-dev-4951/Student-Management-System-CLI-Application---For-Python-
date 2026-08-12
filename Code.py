@@ -67,47 +67,54 @@ class Students:
     def update(cls):
         while True:
             try:
-                value1 = int(input("Enter roll number to search for student: "))
+                value1 = int(input("Enter student roll number here: "))
                 break
             except ValueError:
-                    print("Enter a valid value!")
+                print("Enter valid value!")
+
         for student in cls.studentslist:
-            if student.rollno == value1:
-                print("Press 1 to change first name")
-                print("Press 2 to change last name")
-                print("Press 3 to change age")
-                print("Press 4 to change program")
-                print("Press 5 to go back to main menu")
+
+            if value1 == student.rollno:
                 while True:
-                    try:
-                        value2 = int(input("Enter your value: "))
-                        break
-                    except ValueError:
-                        print("Enter a valid value!")
-                if value2 == 1:
-                    student.fname = (input("Reenter first name: ")).capitalize()
-                    print("Record updated successfully!")
-                elif value2 == 2:
-                    student.lname = (input("Reenter last name: ")).capitalize()
-                    print("Record updated successfully!")
-                elif value2 == 3:
-                    while True:
-                        try:
-                            student.age = int(input("Reenter age: "))
-                            print("Record updated successfully!")
-                            break
-                        except ValueError:
-                            print("Not valid input. Only write numerical value.")
-                elif value2 == 4:
-                    student.program = ((input("Reenter program: "))).upper()
-                    print("Record updated successfully!")
-                elif value2 == 5:
-                    break
-                else:
-                    print("Not valid! Please enter valid value.")
+                    print("Press 1 to update first name.")
+                    print("Press 2 to update last name.")
+                    print("Press 3 to update age.")
+                    print("Press 4 to update program.")
+                    print("Press 5 to return to main menu.")
                 
-            else:
-                print("Student not found!")
+                    try:
+                        inputval = int(input("Select from choices 1-5: "))
+                    except ValueError:
+                        print("Enter valid selection!")
+                        continue
+                    if inputval == 1:
+                        student.fname = input("Enter first name: ")
+                        cls.save_data()
+                        print("Record updated successfully!")
+                    elif inputval == 2:
+                        student.lname = input("Enter last name: ")
+                        cls.save_data()
+                        print("Record updated successfully!")
+                    elif inputval == 3:
+                        while True:
+                            try:
+                                student.age = int(input("Enter age: "))
+                                cls.save_data()
+                                print("Record updated successfully!")
+                                break
+                            except ValueError:
+                                print("Please enter valid number!")
+                    elif inputval == 4:
+                        student.program = input("Enter program: ").upper()
+                        cls.save_data()
+                        print("Record updated successfully!")
+                    elif inputval == 5:
+                        break
+                    else:
+                        print("Enter valid value please!")
+            
+        print("Student not found!")
+
 
 #method for deleting records of students
     @classmethod

@@ -1,9 +1,23 @@
 [
     {
-        "fname": "Ibrahim",
-        "lname": "Iqbal",
-        "age": 25,
+        "fname": "Umer",
+        "lname": "Iftikhar",
+        "age": 45,
         "program": "BSCS",
         "rollno": 123
+    },
+    {
+        "fname": "Jacob",
+        "lname": "ikea",
+        "age": 25,
+        "program": "ACCA",
+        "rollno": 345
+    },
+    {
+        "fname": "Koko",
+        "lname": "milk",
+        "age": 12,
+        "program": "BSIT",
+        "rollno": 456
     }
 ]
